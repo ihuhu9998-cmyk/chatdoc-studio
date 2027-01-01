@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Export Gemini Chat to Markdown — Save Gemini Notes | ChatDoc Studio</title>
+  <meta name="description" content="Export a Gemini chat to Markdown for free: copy your Gemini conversation, paste it here, and download clean Markdown notes. Headings, lists, and tables are kept. 100% local, no sign-up." />
+  <link rel="canonical" href="https://chtdocstudio.xyz/gemini-to-markdown.html" />
+  <meta property="og:title" content="Export Gemini Chat to Markdown — Save Gemini Notes | ChatDoc Studio" />
+  <meta property="og:description" content="Export a Gemini chat to Markdown for free: copy your Gemini conversation, paste it here, and download clean Markdown notes. Headings, lists, and tables are kept. 100% local, no sign-up." />
+  <meta property="og:url" content="https://chtdocstudio.xyz/gemini-to-markdown.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Export Gemini Chat to Markdown — Save Gemini Notes | ChatDoc Studio" />
+  <meta name="twitter:description" content="Export a Gemini chat to Markdown for free: copy your Gemini conversation, paste it here, and download clean Markdown notes. Headings, lists, and tables are kept. 100% local, no sign-up." />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ChatDoc Studio",
+      "url": "https://chtdocstudio.xyz/gemini-to-markdown.html",
+      "description": "Export a Gemini chat to Markdown for free: copy your Gemini conversation, paste it here, and download clean Markdown notes. Headings, lists, and tables are kept. 100% local, no sign-up.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I export a Gemini chat to Markdown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Copy the conversation from Gemini, paste it into the box above, then click Download Markdown — or Copy Markdown to paste the notes straight into your editor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I save Gemini notes for Obsidian or Notion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The exported .md file uses standard Markdown headings, lists, and tables, so it opens cleanly in Obsidian, Notion, and most note apps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are tables from Gemini answers kept in Markdown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Markdown tables are preserved in the export and rendered with borders in the preview and print view."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my Gemini conversation uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything runs locally in your browser; your notes are not uploaded or stored."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-preset="gemini">
+  <header>
+    <div class="brand">
+      <p style="margin:0;font-size:1.25rem;font-weight:700;letter-spacing:-0.02em"><a href="/">ChatDoc Studio</a></p>
+      <p data-i18n="tagline">Turn AI chats &amp; notes into clean, print-ready documents.</p>
+    </div>
+    <div class="head-tools">
+      <span class="pill" data-i18n="pill">Free · No Sign-Up · 100% Local</span>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="langEn" class="active">EN</button>
+        <button type="button" id="langZh">中文</button>
+      </div>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="Tools">
+      <a href="/">Home</a>
+      <a href="/chatgpt-to-pdf.html">ChatGPT to PDF</a>
+      <a href="/claude-to-pdf.html">Claude to PDF</a>
+      <a href="/gemini-to-markdown.html" aria-current="page">Gemini to Markdown</a>
+      <a href="/privacy.html">Privacy</a>
+  </nav>
+
+  <section class="hero">
+    <div data-faq-lang="en">
+      <h1>Export Gemini Chat to Markdown</h1>
+      <p>Turn Gemini answers into clean Markdown notes you can keep in Obsidian, Notion, or any editor. Paste the chat, check the preview, then download or copy the Markdown.</p>
+    </div>
+    <div data-faq-lang="zh" style="display:none">
+      <h1>Export Gemini Chat to Markdown</h1>
+      <p>把 Gemini 回答变成干净的 Markdown 笔记，放进 Obsidian、Notion 或任何编辑器。粘贴对话，看好预览，下载或复制 Markdown 即可。</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="panel">
+      <div class="field">
+        <label for="docTitle" data-i18n="docTitle">Document Title</label>
+        <input id="docTitle" type="text" value="My Gemini Notes" maxlength="90" />
+      </div>
+      <div class="field">
+        <label for="docSub" data-i18n="docSub">Subtitle / Source</label>
+        <input id="docSub" type="text" value="Exported with ChatDoc Studio" maxlength="90" />
+      </div>
+      <div class="field">
+        <label for="themeSelect" data-i18n="theme">Export Theme</label>
+        <select id="themeSelect">
+          <option value="notion">Clean Notion (清爽白)</option>
+          <option value="academic">Academic Serif (学术衬线)</option>
+          <option value="slate">Midnight Slate (深夜蓝灰)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sizeSelect" data-i18n="textSize">Text Size</label>
+        <select id="sizeSelect">
+          <option value="compact" data-i18n="sizeCompact">Compact</option>
+          <option value="standard" selected data-i18n="sizeStandard">Standard</option>
+          <option value="large" data-i18n="sizeLarge">Large</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="chatInput" data-i18n="pasteLabel">Paste Conversation or Notes</label>
+        <textarea id="chatInput" spellcheck="false"></textarea>
+        <p class="hint" data-i18n="pasteHint">Just select all and copy from ChatGPT, Gemini, or Claude and paste here — “You said / ChatGPT said” lines are detected automatically. “User: / Assistant:” (or 用户：/ 助手：) also works. Markdown headings, lists, tables, bold and code blocks are kept. You can also drop a .txt / .md file onto the box.</p>
+      </div>
+      <div class="btn-row single">
+        <button type="button" class="primary" id="printBtn" data-i18n="printPdf">Print / Save as PDF</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="sampleBtn" data-i18n="loadSample">Load Sample</button>
+        <button type="button" id="clearBtn" data-i18n="clear">Clear</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="primary" id="exportMdBtn" data-i18n="exportMd">Download Markdown</button>
+        <button type="button" class="primary" id="exportHtmlBtn" data-i18n="exportHtml">Download HTML (for PDF)</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="copyMdBtn" data-i18n="copyMd">Copy Markdown</button>
+        <button type="button" id="importBtn" data-i18n="importFile">Import .txt / .md</button>
+      </div>
+      <input id="fileInput" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden />
+      <p class="hint" data-i18n="pdfHint">For PDF: click Print / Save as PDF above, or open the downloaded HTML file and print it.</p>
+      <p class="stats" id="stats"></p>
+      <p id="status" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <div id="previewCard" class="preview-card theme-notion size-standard">
+        <div class="doc-header">
+          <h2 id="previewTitle">My Gemini Notes</h2>
+          <p id="previewSub">Exported with ChatDoc Studio</p>
+        </div>
+        <div id="previewBody"></div>
+        <div class="doc-source">Exported with ChatDoc Studio · chtdocstudio.xyz</div>
+      </div>
+    </section>
+  </main>
+
+  <section class="steps">
+    <div data-faq-lang="en">
+      <h2>How it works</h2>
+      <ol>
+        <li>In Gemini, select all and copy the conversation or notes.</li>
+        <li>Paste it here — “You said / Gemini said” roles are split automatically and copy noise is removed.</li>
+        <li>Download Markdown, copy it, or print / save as PDF.</li>
+      </ol>
+    </div>
+    <div data-faq-lang="zh" style="display:none">
+      <h2>使用步骤</h2>
+      <ol>
+        <li>在 Gemini 里全选复制对话或笔记。</li>
+        <li>粘贴到这里——「你说 / Gemini 说」自动分角色，复制噪音会被去掉。</li>
+        <li>下载 Markdown、复制 Markdown，或直接打印 / 存为 PDF。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div data-faq-lang="en">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item"><h3>How do I export a Gemini chat to Markdown?</h3><p>Copy the conversation from Gemini, paste it into the box above, then click Download Markdown — or Copy Markdown to paste the notes straight into your editor.</p></div>
+      <div class="faq-item"><h3>Can I save Gemini notes for Obsidian or Notion?</h3><p>Yes. The exported .md file uses standard Markdown headings, lists, and tables, so it opens cleanly in Obsidian, Notion, and most note apps.</p></div>
+      <div class="faq-item"><h3>Are tables from Gemini answers kept in Markdown?</h3><p>Yes. Markdown tables are preserved in the export and rendered with borders in the preview and print view.</p></div>
+      <div class="faq-item"><h3>Is my Gemini conversation uploaded?</h3><p>No. Everything runs locally in your browser; your notes are not uploaded or stored.</p></div>
+    </div>
+    <div data-faq-lang="zh" style="display:none">
+      <h2>常见问题</h2>
+      <div class="faq-item"><h3>怎么把 Gemini 对话导出成 Markdown？</h3><p>从 Gemini 复制对话，粘贴到上方输入框，点「下载 Markdown」；也可以点「复制 Markdown」直接粘进编辑器。</p></div>
+      <div class="faq-item"><h3>能把 Gemini 笔记存进 Obsidian 或 Notion 吗？</h3><p>能。导出的 .md 文件是标准 Markdown 标题、列表和表格，在 Obsidian、Notion 等笔记应用里都能整齐打开。</p></div>
+      <div class="faq-item"><h3>Gemini 回答里的表格能保留吗？</h3><p>能。Markdown 表格会保留在导出文件里，预览和打印时带整齐边框。</p></div>
+      <div class="faq-item"><h3>我的 Gemini 对话会被上传吗？</h3><p>不会。所有处理都在浏览器本地完成，笔记不会上传或保存。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-i18n="footer">Everything is processed locally in your browser. Nothing is uploaded, and nothing is saved when you close this page — download your document before leaving.</span>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/chatgpt-to-pdf.html">ChatGPT to PDF</a>
+      <a href="/claude-to-pdf.html">Claude to PDF</a>
+      <a href="/gemini-to-markdown.html" aria-current="page">Gemini to Markdown</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Export ChatGPT to PDF — Save a ChatGPT Conversation | ChatDoc Studio</title>
+  <meta name="description" content="Export ChatGPT to PDF for free: copy your ChatGPT conversation, paste it here, and print or save a clean PDF. Roles, code blocks, and tables are kept. 100% local, no sign-up." />
+  <link rel="canonical" href="https://chtdocstudio.xyz/chatgpt-to-pdf.html" />
+  <meta property="og:title" content="Export ChatGPT to PDF — Save a ChatGPT Conversation | ChatDoc Studio" />
+  <meta property="og:description" content="Export ChatGPT to PDF for free: copy your ChatGPT conversation, paste it here, and print or save a clean PDF. Roles, code blocks, and tables are kept. 100% local, no sign-up." />
+  <meta property="og:url" content="https://chtdocstudio.xyz/chatgpt-to-pdf.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Export ChatGPT to PDF — Save a ChatGPT Conversation | ChatDoc Studio" />
+  <meta name="twitter:description" content="Export ChatGPT to PDF for free: copy your ChatGPT conversation, paste it here, and print or save a clean PDF. Roles, code blocks, and tables are kept. 100% local, no sign-up." />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ChatDoc Studio",
+      "url": "https://chtdocstudio.xyz/chatgpt-to-pdf.html",
+      "description": "Export ChatGPT to PDF for free: copy your ChatGPT conversation, paste it here, and print or save a clean PDF. Roles, code blocks, and tables are kept. 100% local, no sign-up.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I export a ChatGPT conversation to PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In ChatGPT, select all and copy the conversation, paste it into the box above, then click Print / Save as PDF and choose “Save as PDF”. You can also download a standalone HTML file and print that."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a ChatGPT account or an extension to save the chat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No extension and no extra account are needed here. You copy the text yourself, and ChatDoc Studio formats it locally in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are code blocks and tables preserved when I save a ChatGPT chat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Code blocks, Markdown tables, headings, and lists from the ChatGPT answer are rendered with clean styling in the preview, print view, and exported HTML."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my ChatGPT conversation uploaded anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The pasted conversation is processed only in your browser and is not uploaded or stored."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-preset="chatgpt">
+  <header>
+    <div class="brand">
+      <p style="margin:0;font-size:1.25rem;font-weight:700;letter-spacing:-0.02em"><a href="/">ChatDoc Studio</a></p>
+      <p data-i18n="tagline">Turn AI chats &amp; notes into clean, print-ready documents.</p>
+    </div>
+    <div class="head-tools">
+      <span class="pill" data-i18n="pill">Free · No Sign-Up · 100% Local</span>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="langEn" class="active">EN</button>
+        <button type="button" id="langZh">中文</button>
+      </div>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="Tools">
+      <a href="/">Home</a>
+      <a href="/chatgpt-to-pdf.html" aria-current="page">ChatGPT to PDF</a>
+      <a href="/claude-to-pdf.html">Claude to PDF</a>
+      <a href="/gemini-to-markdown.html">Gemini to Markdown</a>
+      <a href="/privacy.html">Privacy</a>
+  </nav>
+
+  <section class="hero">
+    <div data-faq-lang="en">
+      <h1>Export ChatGPT to PDF</h1>
+      <p>Save a ChatGPT conversation as a clean PDF without screenshots or messy copy-paste. Paste the whole chat — “You said” and “ChatGPT said” are split automatically — then print or download.</p>
+    </div>
+    <div data-faq-lang="zh" style="display:none">
+      <h1>Export ChatGPT to PDF</h1>
+      <p>把 ChatGPT 对话保存成干净的 PDF，不用截图、不用手动整理。整段粘贴进来，「你说 / ChatGPT 说」自动分角色，然后直接打印或下载。</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="panel">
+      <div class="field">
+        <label for="docTitle" data-i18n="docTitle">Document Title</label>
+        <input id="docTitle" type="text" value="My ChatGPT Conversation" maxlength="90" />
+      </div>
+      <div class="field">
+        <label for="docSub" data-i18n="docSub">Subtitle / Source</label>
+        <input id="docSub" type="text" value="Exported with ChatDoc Studio" maxlength="90" />
+      </div>
+      <div class="field">
+        <label for="themeSelect" data-i18n="theme">Export Theme</label>
+        <select id="themeSelect">
+          <option value="notion">Clean Notion (清爽白)</option>
+          <option value="academic">Academic Serif (学术衬线)</option>
+          <option value="slate">Midnight Slate (深夜蓝灰)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sizeSelect" data-i18n="textSize">Text Size</label>
+        <select id="sizeSelect">
+          <option value="compact" data-i18n="sizeCompact">Compact</option>
+          <option value="standard" selected data-i18n="sizeStandard">Standard</option>
+          <option value="large" data-i18n="sizeLarge">Large</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="chatInput" data-i18n="pasteLabel">Paste Conversation or Notes</label>
+        <textarea id="chatInput" spellcheck="false"></textarea>
+        <p class="hint" data-i18n="pasteHint">Just select all and copy from ChatGPT, Gemini, or Claude and paste here — “You said / ChatGPT said” lines are detected automatically. “User: / Assistant:” (or 用户：/ 助手：) also works. Markdown headings, lists, tables, bold and code blocks are kept. You can also drop a .txt / .md file onto the box.</p>
+      </div>
+      <div class="btn-row single">
+        <button type="button" class="primary" id="printBtn" data-i18n="printPdf">Print / Save as PDF</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="sampleBtn" data-i18n="loadSample">Load Sample</button>
+        <button type="button" id="clearBtn" data-i18n="clear">Clear</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="primary" id="exportMdBtn" data-i18n="exportMd">Download Markdown</button>
+        <button type="button" class="primary" id="exportHtmlBtn" data-i18n="exportHtml">Download HTML (for PDF)</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="copyMdBtn" data-i18n="copyMd">Copy Markdown</button>
+        <button type="button" id="importBtn" data-i18n="importFile">Import .txt / .md</button>
+      </div>
+      <input id="fileInput" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden />
+      <p class="hint" data-i18n="pdfHint">For PDF: click Print / Save as PDF above, or open the downloaded HTML file and print it.</p>
+      <p class="stats" id="stats"></p>
+      <p id="status" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <div id="previewCard" class="preview-card theme-notion size-standard">
+        <div class="doc-header">
+          <h2 id="previewTitle">My ChatGPT Conversation</h2>
+          <p id="previewSub">Exported with ChatDoc Studio</p>
+        </div>
+        <div id="previewBody"></div>
+        <div class="doc-source">Exported with ChatDoc Studio · chtdocstudio.xyz</div>
+      </div>
+    </section>
+  </main>
+
+  <section class="steps">
+    <div data-faq-lang="en">
+      <h2>How it works</h2>
+      <ol>
+        <li>In ChatGPT, select all (Ctrl/Cmd + A) and copy the conversation.</li>
+        <li>Paste it here — “You said / ChatGPT said” roles are split automatically and “Copy” button noise is removed.</li>
+        <li>Click Print / Save as PDF, or download Markdown / HTML.</li>
+      </ol>
+    </div>
+    <div data-faq-lang="zh" style="display:none">
+      <h2>使用步骤</h2>
+      <ol>
+        <li>在 ChatGPT 里全选（Ctrl/Cmd + A）复制对话。</li>
+        <li>粘贴到这里——「你说 / ChatGPT 说」自动分角色，「复制」按钮噪音会被去掉。</li>
+        <li>点「直接打印 / 存为 PDF」，或下载 Markdown / HTML。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div data-faq-lang="en">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item"><h3>How do I export a ChatGPT conversation to PDF?</h3><p>In ChatGPT, select all and copy the conversation, paste it into the box above, then click Print / Save as PDF and choose “Save as PDF”. You can also download a standalone HTML file and print that.</p></div>
+      <div class="faq-item"><h3>Do I need a ChatGPT account or an extension to save the chat?</h3><p>No extension and no extra account are needed here. You copy the text yourself, and ChatDoc Studio formats it locally in your browser.</p></div>
+      <div class="faq-item"><h3>Are code blocks and tables preserved when I save a ChatGPT chat?</h3><p>Yes. Code blocks, Markdown tables, headings, and lists from the ChatGPT answer are rendered with clean styling in the preview, print view, and exported HTML.</p></div>
+      <div class="faq-item"><h3>Is my ChatGPT conversation uploaded anywhere?</h3><p>No. The pasted conversation is processed only in your browser and is not uploaded or stored.</p></div>
+    </div>
+    <div data-faq-lang="zh" style="display:none">
+      <h2>常见问题</h2>
+      <div class="faq-item"><h3>怎么把 ChatGPT 对话导出成 PDF？</h3><p>在 ChatGPT 里全选复制对话，粘贴到上方输入框，点「直接打印 / 存为 PDF」并选择「另存为 PDF」即可。也可以下载独立 HTML 文件再打印。</p></div>
+      <div class="faq-item"><h3>保存 ChatGPT 对话需要装插件吗？</h3><p>不需要插件，也不需要额外账号。你自己复制文本，ChatDoc Studio 在浏览器本地排版。</p></div>
+      <div class="faq-item"><h3>代码块和表格能保留吗？</h3><p>能。ChatGPT 回答里的代码块、Markdown 表格、标题和列表，在预览、打印和导出的 HTML 里都会整齐显示。</p></div>
+      <div class="faq-item"><h3>我的 ChatGPT 对话会被上传吗？</h3><p>不会。粘贴的对话只在你的浏览器里处理，不上传、不保存。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-i18n="footer">Everything is processed locally in your browser. Nothing is uploaded, and nothing is saved when you close this page — download your document before leaving.</span>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/chatgpt-to-pdf.html" aria-current="page">ChatGPT to PDF</a>
+      <a href="/claude-to-pdf.html">Claude to PDF</a>
+      <a href="/gemini-to-markdown.html">Gemini to Markdown</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
