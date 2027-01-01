@@ -243,7 +243,7 @@ footer a {
   main { display: block; max-width: none; padding: 0; }
   .preview-card { border: none; box-shadow: none; border-radius: 0; min-height: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .msg { break-inside: avoid; }
-  .msg-body pre, .msg-body code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow-x: visible; }
+  .msg-body pre, .msg-body code { white-space: pre-wrap !important; overflow-wrap: anywhere !important; word-break: break-word !important; overflow: visible !important; max-width: 100% !important; }
   .msg-body table { display: table; overflow: visible; }
 }
 
