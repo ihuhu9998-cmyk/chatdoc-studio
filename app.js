@@ -341,7 +341,9 @@ function mdToHtml(text) {
     var para = [line.trim()];
     i++;
     while (i < lines.length && lines[i].trim() &&
-           !/^(#{1,6}\s|\s*```|\s*[-*+]\s|\s*\d+[.)]\s|\s*>)/.test(lines[i])) {
+           !/^(#{1,6}\s|\s*```|\s*[-*+]\s|\s*\d+[.)]\s|\s*>)/.test(lines[i]) &&
+           !(lines[i].indexOf("|") !== -1 && i + 1 < lines.length &&
+             /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1]) && lines[i + 1].indexOf("-") !== -1)) {
       para.push(lines[i].trim());
       i++;
     }
