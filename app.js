@@ -5,12 +5,15 @@ var I18N = {
     docTitle: "Document Title",
     docSub: "Subtitle / Source",
     theme: "Export Theme",
+    themeClean: "Clean White",
+    themeAcademic: "Academic Serif",
+    themeSlate: "Midnight Slate",
     textSize: "Text Size",
     sizeCompact: "Compact",
     sizeStandard: "Standard",
     sizeLarge: "Large",
     pasteLabel: "Paste Conversation or Notes",
-    pasteHint: "Just select all and copy from ChatGPT, Gemini, or Claude and paste here — “You said / ChatGPT said” lines are detected automatically. “User: / Assistant:” (or 用户：/ 助手：) also works. Markdown headings, lists, tables, bold and code blocks are kept. You can also drop a .txt / .md file onto the box.",
+    pasteHint: "Just select all and copy from ChatGPT, Gemini, or Claude and paste here — “You said / ChatGPT said” lines are detected automatically. “User: / Assistant:” also works. Markdown headings, lists, tables, bold and code blocks are kept. You can also drop a .txt / .md file onto the box.",
     loadSample: "Load Sample",
     clear: "Clear",
     printPdf: "Print / Save as PDF",
@@ -41,6 +44,9 @@ var I18N = {
     docTitle: "文档标题",
     docSub: "副标题 / 来源",
     theme: "导出主题",
+    themeClean: "清爽白",
+    themeAcademic: "学术衬线",
+    themeSlate: "深夜蓝灰",
     textSize: "字号",
     sizeCompact: "紧凑",
     sizeStandard: "标准",
@@ -70,6 +76,21 @@ var I18N = {
     sampleLoaded: "示例已载入。",
     imported: "文件已导入。",
     nothing: "还没有可导出的内容，请先粘贴文本。"
+  }
+};
+
+var PASTE_HINTS = {
+  en: {
+    home: "Just select all and copy from ChatGPT, Gemini, or Claude and paste here — “You said / ChatGPT said”, “You said / Claude said”, and “You said / Gemini said” lines are detected automatically. “User: / Assistant:” also works. Markdown headings, lists, tables, bold and code blocks are kept. You can also drop a .txt / .md file onto the box.",
+    chatgpt: "Just select all and copy from ChatGPT and paste here — “You said / ChatGPT said” lines are detected automatically. “User: / Assistant:” also works. Markdown headings, lists, tables, bold and code blocks are kept. You can also drop a .txt / .md file onto the box.",
+    claude: "Just select all and copy from Claude and paste here — “You said / Claude said” lines are detected automatically. “User: / Assistant:” also works. Markdown headings, lists, tables, bold and code blocks are kept. You can also drop a .txt / .md file onto the box.",
+    gemini: "Just select all and copy from Gemini and paste here — “You said / Gemini said” lines are detected automatically. “User: / Assistant:” also works. Markdown headings, lists, tables, bold and code blocks are kept. You can also drop a .txt / .md file onto the box."
+  },
+  zh: {
+    home: "在 ChatGPT、Gemini 或 Claude 网页端全选复制，粘贴到这里即可——「你说 / ChatGPT 说」「你说 / Claude 说」「你说 / Gemini 说」会自动分角色。「用户：/ 助手：」也行。Markdown 标题、列表、表格、加粗和代码块都会保留。也可以把 .txt / .md 文件拖到输入框里。",
+    chatgpt: "在 ChatGPT 网页端全选复制，粘贴到这里即可——「你说 / ChatGPT 说」会自动分角色。「用户：/ 助手：」也行。Markdown 标题、列表、表格、加粗和代码块都会保留。也可以把 .txt / .md 文件拖到输入框里。",
+    claude: "在 Claude 网页端全选复制，粘贴到这里即可——「你说 / Claude 说」会自动分角色。「用户：/ 助手：」也行。Markdown 标题、列表、表格、加粗和代码块都会保留。也可以把 .txt / .md 文件拖到输入框里。",
+    gemini: "在 Gemini 网页端全选复制，粘贴到这里即可——「你说 / Gemini 说」会自动分角色。「用户：/ 助手：」也行。Markdown 标题、列表、表格、加粗和代码块都会保留。也可以把 .txt / .md 文件拖到输入框里。"
   }
 };
 
@@ -554,6 +575,11 @@ function setLang(next) {
   document.querySelectorAll("[data-faq-lang]").forEach(function (node) {
     node.style.display = node.getAttribute("data-faq-lang") === next ? "" : "none";
   });
+  document.querySelectorAll("[data-title-en]").forEach(function (node) {
+    node.textContent = next === "zh" ? node.getAttribute("data-title-zh") : node.getAttribute("data-title-en");
+  });
+  var hintNode = document.querySelector('[data-i18n="pasteHint"]');
+  if (hintNode && PASTE_HINTS[next][PRESET]) hintNode.textContent = PASTE_HINTS[next][PRESET];
   setStatus("");
   render();
 }

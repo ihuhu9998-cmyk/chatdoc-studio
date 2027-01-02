@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <title>ChatDoc Studio — AI Chats to Clean Print-Ready PDFs</title>
-  <meta name="description" content="Paste any ChatGPT, Gemini, or Claude conversation and export it as a clean PDF or Markdown note. 100% local in your browser." />
+  <meta name="description" content="Paste any ChatGPT, Gemini, or Claude conversation and export it as a clean PDF or Markdown note. Free, no sign-up, 100% local." />
   <link rel="canonical" href="https://chtdocstudio.xyz/" />
   <meta property="og:title" content="ChatDoc Studio — AI Chats to Clean Print-Ready PDFs" />
-  <meta property="og:description" content="Paste any ChatGPT, Gemini, or Claude conversation and export it as a clean PDF or Markdown note. 100% local in your browser." />
+  <meta property="og:description" content="Paste any ChatGPT, Gemini, or Claude conversation and export it as a clean PDF or Markdown note. Free, no sign-up, 100% local." />
   <meta property="og:url" content="https://chtdocstudio.xyz/" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://chtdocstudio.xyz/og-image.png" />
@@ -29,10 +29,11 @@
       "@type": "WebApplication",
       "name": "ChatDoc Studio",
       "url": "https://chtdocstudio.xyz/",
-      "description": "Paste any ChatGPT, Gemini, or Claude conversation and export it as a clean PDF or Markdown note. 100% local in your browser.",
+      "description": "Paste any ChatGPT, Gemini, or Claude conversation and export it as a clean PDF or Markdown note. Free, no sign-up, 100% local.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any (web browser)",
-      "browserRequirements": "Requires JavaScript"
+      "browserRequirements": "Requires JavaScript",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     },
     {
       "@type": "FAQPage",
@@ -98,12 +99,11 @@
   </nav>
 
   <section class="hero">
+    <h1 data-title-en="Turn AI Chats &amp; Notes into Clean Print-Ready PDFs" data-title-zh="把 AI 对话与笔记转成干净、可打印的 PDF">Turn AI Chats &amp; Notes into Clean Print-Ready PDFs</h1>
     <div data-faq-lang="en">
-      <h1>Turn AI Chats &amp; Notes into Clean Print-Ready PDFs</h1>
       <p>Paste a ChatGPT, Gemini, or Claude conversation and get a clean, print-ready document in seconds. Free, no sign-up, and everything stays in your browser.</p>
     </div>
     <div data-faq-lang="zh" style="display:none">
-      <h1>Turn AI Chats &amp; Notes into Clean Print-Ready PDFs</h1>
       <p>粘贴 ChatGPT、Gemini 或 Claude 对话，几秒得到干净、可打印的文档。免费、免登录，所有处理都在浏览器本地完成。</p>
     </div>
   </section>
@@ -121,9 +121,9 @@
       <div class="field">
         <label for="themeSelect" data-i18n="theme">Export Theme</label>
         <select id="themeSelect">
-          <option value="notion">Clean Notion (清爽白)</option>
-          <option value="academic">Academic Serif (学术衬线)</option>
-          <option value="slate">Midnight Slate (深夜蓝灰)</option>
+          <option value="notion" data-i18n="themeClean">Clean White</option>
+          <option value="academic" data-i18n="themeAcademic">Academic Serif</option>
+          <option value="slate" data-i18n="themeSlate">Midnight Slate</option>
         </select>
       </div>
       <div class="field">
@@ -137,7 +137,7 @@
       <div class="field">
         <label for="chatInput" data-i18n="pasteLabel">Paste Conversation or Notes</label>
         <textarea id="chatInput" spellcheck="false"></textarea>
-        <p class="hint" data-i18n="pasteHint">Just select all and copy from ChatGPT, Gemini, or Claude and paste here — “You said / ChatGPT said” lines are detected automatically. “User: / Assistant:” (or 用户：/ 助手：) also works. Markdown headings, lists, tables, bold and code blocks are kept. You can also drop a .txt / .md file onto the box.</p>
+        <p class="hint" data-i18n="pasteHint">Just select all and copy from ChatGPT, Gemini, or Claude and paste here — “You said / ChatGPT said”, “You said / Claude said”, and “You said / Gemini said” lines are detected automatically. “User: / Assistant:” also works. Markdown headings, lists, tables, bold and code blocks are kept. You can also drop a .txt / .md file onto the box.</p>
       </div>
       <div class="btn-row single">
         <button type="button" class="primary" id="printBtn" data-i18n="printPdf">Print / Save as PDF</button>
@@ -177,7 +177,7 @@
       <h2>How it works</h2>
       <ol>
         <li>Select all and copy your conversation in ChatGPT, Gemini, or Claude.</li>
-        <li>Paste it here — roles are split automatically and copy noise such as “Copy” buttons is filtered out.</li>
+        <li>Paste it here — roles are split automatically and UI clutter such as stray “Copy” button text is filtered out.</li>
         <li>Click Print / Save as PDF, or download Markdown / HTML.</li>
       </ol>
     </div>
@@ -217,7 +217,8 @@
       <a href="/gemini-to-markdown.html">Gemini to Markdown</a>
       <a href="/privacy.html">Privacy</a>
     </nav>
-      <p>Contact: <a href="mailto:ihuhu9998@gmail.com">ihuhu9998@gmail.com</a> — for tool feedback and directory review inquiries.</p>
+      <p>Contact: <a href="mailto:ihuhu9998@gmail.com">ihuhu9998@gmail.com</a> — for feedback, bug reports, or general inquiries.</p>
+      <p>© 2027 ChatDoc Studio · Independent tool, not affiliated with OpenAI, Anthropic, or Google.</p>
   </footer>
 
   <script src="/app.js?v=20270102"></script>
