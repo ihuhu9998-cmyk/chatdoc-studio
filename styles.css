@@ -268,3 +268,5 @@ footer a {
 .faq-item h3 { margin: 0 0 6px; font-size: 1rem; }
 .faq-item p { margin: 0; color: var(--muted); }
 footer nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+
+@media(min-width:769px){.preview-wrap{position:sticky;top:20px;align-self:start}} body{color:#1e293b} .hint,footer{color:#475569} textarea{min-height:220px}

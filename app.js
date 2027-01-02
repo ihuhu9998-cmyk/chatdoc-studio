@@ -161,26 +161,26 @@ var SAMPLES = {
     "Thank you so much for a great conversation today — I left even more excited about the role, and I am happy to share anything else you need."
   ].join("\n"),
   gemini: [
-    "你说",
-    "把这段旅行笔记整理成 Markdown 清单。",
+    "You said",
+    "Turn these travel notes into a Markdown checklist.",
     "",
-    "Gemini 说",
-    "## 京都两日清单",
+    "Gemini said",
+    "## Kyoto two-day checklist",
     "",
-    "- **第一天**：伏见稻荷、清水寺",
-    "- **第二天**：岚山竹林、渡月桥",
+    "- **Day 1**: Fushimi Inari, Kiyomizu-dera",
+    "- **Day 2**: Arashiyama bamboo grove, Togetsukyo Bridge",
     "",
-    "| 项目 | 预算 |",
+    "| Item | Budget |",
     "| --- | --- |",
-    "| 交通 | ¥2,000 |",
-    "| 门票 | ¥1,500 |",
+    "| Transport | 2000 yen |",
+    "| Tickets | 1500 yen |",
     "",
-    "复制",
-    "你说",
-    "再加一条提醒。",
+    "Copy",
+    "You said",
+    "Add one reminder.",
     "",
-    "Gemini 说",
-    "记得提前预约热门景点，并把确认邮件存成笔记。"
+    "Gemini said",
+    "Book popular sights early and save confirmations as notes."
   ].join("\n")
 };
 function presetSample() { return SAMPLES[PRESET] || SAMPLE; }
